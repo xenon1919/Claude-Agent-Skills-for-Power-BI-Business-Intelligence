@@ -1,0 +1,221 @@
+table India_Elec_data_(Jan2020-Mar2025)
+	lineageTag: a92ff286-ff72-4828-a665-c27b9966a961
+
+	measure 'Total Energy Met (MU)' = SUMX('India_Elec_data_(Jan2020-Mar2025)', IFERROR(VALUE('India_Elec_data_(Jan2020-Mar2025)'[Energy Met]), 0))
+		formatString: #,##0.00
+		displayFolder: Core KPIs
+		lineageTag: 6984eded-b5fd-4a7a-a1d2-bdb0cbd54921
+
+	measure 'Total Energy Shortage (MU)' = SUMX('India_Elec_data_(Jan2020-Mar2025)', IFERROR(VALUE('India_Elec_data_(Jan2020-Mar2025)'[Energy Shortage]), 0))
+		formatString: #,##0.00
+		displayFolder: Core KPIs
+		lineageTag: 66345f6f-2b9e-4ee4-907d-83b90cdd09b2
+
+	measure 'Total Peak Demand Met (MW)' = SUMX('India_Elec_data_(Jan2020-Mar2025)', IFERROR(VALUE('India_Elec_data_(Jan2020-Mar2025)'[Max Demand Met]), 0))
+		formatString: #,##0
+		displayFolder: Core KPIs
+		lineageTag: af932bd0-df4c-453a-a385-99e3eaec42b7
+
+	measure 'Total Peak Shortage (MW)' = SUMX('India_Elec_data_(Jan2020-Mar2025)', IFERROR(VALUE('India_Elec_data_(Jan2020-Mar2025)'[Shortage During Peak]), 0))
+		formatString: #,##0
+		displayFolder: Core KPIs
+		lineageTag: fed476c3-6c33-40d8-8f7f-62ea66fcbc3f
+
+	measure 'Total Drawl Schedule (MU)' = SUMX('India_Elec_data_(Jan2020-Mar2025)', IFERROR(VALUE('India_Elec_data_(Jan2020-Mar2025)'[Drawl Schedule]), 0))
+		formatString: #,##0.00
+		displayFolder: Core KPIs
+		lineageTag: 5c6631b4-1496-4bb7-81df-a7bdd15884f8
+
+	measure 'Net OD UD (MU)' = SUMX('India_Elec_data_(Jan2020-Mar2025)', IFERROR(VALUE('India_Elec_data_(Jan2020-Mar2025)'[OD(+) / UD(-)]), 0))
+		formatString: #,##0.00
+		displayFolder: Core KPIs
+		lineageTag: f5edd62d-f5b4-471d-8431-5b29a0f38d9a
+
+	measure 'Total Max OD (MW)' = SUMX('India_Elec_data_(Jan2020-Mar2025)', IFERROR(VALUE('India_Elec_data_(Jan2020-Mar2025)'[Max OD]), 0))
+		formatString: #,##0
+		displayFolder: Core KPIs
+		lineageTag: bcb4ee0f-9a79-4e17-90c1-c81ad09052e4
+
+	measure 'Energy Deficit %' = DIVIDE([Total Energy Shortage (MU)], [Total Energy Met (MU)] + [Total Energy Shortage (MU)], 0) * 100
+		formatString: 0.00%
+		displayFolder: Ratios
+		lineageTag: eb2b7e52-317e-4d08-b454-69a54fbc1e9a
+
+	measure 'Peak Demand Coverage %' = DIVIDE([Total Peak Demand Met (MW)], [Total Peak Demand Met (MW)] + [Total Peak Shortage (MW)], 0) * 100
+		formatString: 0.00"\%"
+		displayFolder: Ratios
+		lineageTag: 77951dfe-1d6c-4c96-8427-401caaebd2d5
+
+	measure 'Avg Daily Energy Met (MU)' = DIVIDE([Total Energy Met (MU)], DISTINCTCOUNT('India_Elec_data_(Jan2020-Mar2025)'[Date]), 0)
+		formatString: #,##0.00
+		displayFolder: Ratios
+		lineageTag: c0ea9e2f-f9c0-4a77-b164-2cd186baa1df
+
+	measure 'Avg Daily Energy Shortage (MU)' = DIVIDE([Total Energy Shortage (MU)], DISTINCTCOUNT('India_Elec_data_(Jan2020-Mar2025)'[Date]), 0)
+		formatString: #,##0.00
+		displayFolder: Ratios
+		lineageTag: ee56e438-84bd-47dc-9c1e-3325c1efdf88
+
+	measure 'States with Shortage' = CALCULATE(DISTINCTCOUNT('India_Elec_data_(Jan2020-Mar2025)'[State]), FILTER('India_Elec_data_(Jan2020-Mar2025)', IFERROR(VALUE('India_Elec_data_(Jan2020-Mar2025)'[Energy Shortage]), 0) > 0))
+		formatString: 0
+		displayFolder: Ratios
+		lineageTag: 9d93ab96-e462-4fce-8e59-43e3d8599b1d
+
+	measure 'Total Over Drawl (MU)' = SUMX(FILTER('India_Elec_data_(Jan2020-Mar2025)', IFERROR(VALUE('India_Elec_data_(Jan2020-Mar2025)'[OD(+) / UD(-)]), 0) > 0), IFERROR(VALUE('India_Elec_data_(Jan2020-Mar2025)'[OD(+) / UD(-)]), 0))
+		formatString: #,##0.00
+		displayFolder: Grid Discipline
+		lineageTag: 7156c78b-362d-4689-8149-e6c01a228aef
+
+	measure 'Total Under Drawl (MU)' = SUMX(FILTER('India_Elec_data_(Jan2020-Mar2025)', IFERROR(VALUE('India_Elec_data_(Jan2020-Mar2025)'[OD(+) / UD(-)]), 0) < 0), IFERROR(VALUE('India_Elec_data_(Jan2020-Mar2025)'[OD(+) / UD(-)]), 0))
+		formatString: #,##0.00
+		displayFolder: Grid Discipline
+		lineageTag: 79187361-9b49-4e57-9cd3-d26d4ed4c1e9
+
+	measure 'Avg Max OD (MW)' = AVERAGEX(FILTER('India_Elec_data_(Jan2020-Mar2025)', IFERROR(VALUE('India_Elec_data_(Jan2020-Mar2025)'[Max OD]), 0) > 0), IFERROR(VALUE('India_Elec_data_(Jan2020-Mar2025)'[Max OD]), 0))
+		formatString: #,##0.00
+		displayFolder: Grid Discipline
+		lineageTag: b1bd6faa-6533-4ad1-ba75-793a0ef983cc
+
+	measure 'COVID Year Energy Met (2020)' = CALCULATE([Total Energy Met (MU)], FILTER(ALL('India_Elec_data_(Jan2020-Mar2025)'), LEFT('India_Elec_data_(Jan2020-Mar2025)'[Date], 4) = "2020"))
+		formatString: #,##0.00
+		displayFolder: COVID Comparison
+		lineageTag: d6c45f07-48ba-4dbe-84e0-922cbe9638a5
+
+	measure 'Post-COVID Energy Met (2022-2024)' = CALCULATE([Total Energy Met (MU)], FILTER(ALL('India_Elec_data_(Jan2020-Mar2025)'), LEFT('India_Elec_data_(Jan2020-Mar2025)'[Date], 4) >= "2022" && LEFT('India_Elec_data_(Jan2020-Mar2025)'[Date], 4) <= "2024"))
+		formatString: #,##0.00
+		displayFolder: COVID Comparison
+		lineageTag: ec153099-a958-4894-b0f0-56934bf69f10
+
+	measure 'COVID Year Energy Shortage (2020)' = CALCULATE([Total Energy Shortage (MU)], FILTER(ALL('India_Elec_data_(Jan2020-Mar2025)'), LEFT('India_Elec_data_(Jan2020-Mar2025)'[Date], 4) = "2020"))
+		formatString: #,##0.00
+		displayFolder: COVID Comparison
+		lineageTag: ec2f52ec-fb9e-40e1-a3f3-c08f72979733
+
+	measure 'Post-COVID Energy Shortage (2022-2024)' = CALCULATE([Total Energy Shortage (MU)], FILTER(ALL('India_Elec_data_(Jan2020-Mar2025)'), LEFT('India_Elec_data_(Jan2020-Mar2025)'[Date], 4) >= "2022" && LEFT('India_Elec_data_(Jan2020-Mar2025)'[Date], 4) <= "2024"))
+		formatString: #,##0.00
+		displayFolder: COVID Comparison
+		lineageTag: 92530e51-c8bd-4b84-8d5e-255111f176d8
+
+	measure 'Energy Recovery vs COVID %' = DIVIDE([Post-COVID Energy Met (2022-2024)] - [COVID Year Energy Met (2020)], [COVID Year Energy Met (2020)], 0) * 100
+		formatString: 0.00%
+		displayFolder: COVID Comparison
+		lineageTag: e09c49e8-02f9-4a8e-b8f4-d71f2f700f36
+
+	measure 'COVID Year Peak Demand (2020)' = CALCULATE([Total Peak Demand Met (MW)], FILTER(ALL('India_Elec_data_(Jan2020-Mar2025)'), LEFT('India_Elec_data_(Jan2020-Mar2025)'[Date], 4) = "2020"))
+		formatString: #,##0
+		displayFolder: COVID Comparison
+		lineageTag: 0cf4ab53-b55c-4490-9176-ea37675f0f1a
+
+	measure 'Post-COVID Peak Demand (2022-2024)' = CALCULATE([Total Peak Demand Met (MW)], FILTER(ALL('India_Elec_data_(Jan2020-Mar2025)'), LEFT('India_Elec_data_(Jan2020-Mar2025)'[Date], 4) >= "2022" && LEFT('India_Elec_data_(Jan2020-Mar2025)'[Date], 4) <= "2024"))
+		formatString: #,##0
+		displayFolder: COVID Comparison
+		lineageTag: 01571012-370c-4aa3-a5d1-749459bdd842
+
+	measure 'Year Label' = LEFT(MAX('India_Elec_data_(Jan2020-Mar2025)'[Date]), 4)
+		displayFolder: COVID Comparison
+		lineageTag: da9f98e6-9cf3-4176-86b1-f0eef6a52264
+
+	measure 'Energy Met by Year (MU)' = CALCULATE([Total Energy Met (MU)], ALLEXCEPT('India_Elec_data_(Jan2020-Mar2025)', 'India_Elec_data_(Jan2020-Mar2025)'[Date]))
+		formatString: #,##0.00
+		displayFolder: COVID Comparison
+		lineageTag: 744ed216-c709-40d2-bff9-33b68be3434f
+
+	column Date
+		dataType: string
+		lineageTag: 706126ab-60ee-4eff-acd7-dddc30ec232f
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 9ae16fef-a1b7-4010-80cc-8681e837a6e5
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Max Demand Met'
+		dataType: string
+		lineageTag: e7dfb55a-d05d-4658-9307-aa8babf1c13d
+		summarizeBy: none
+		sourceColumn: Max Demand Met
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shortage During Peak'
+		dataType: string
+		lineageTag: bb9c766e-6197-4586-963a-bd8eefd8faca
+		summarizeBy: none
+		sourceColumn: Shortage During Peak
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Energy Met'
+		dataType: string
+		lineageTag: b5c8c3ad-c94b-4afc-90fd-53ba298b2f84
+		summarizeBy: none
+		sourceColumn: Energy Met
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Drawl Schedule'
+		dataType: string
+		lineageTag: e27bb4b3-6b05-43c1-b0e1-d88d495103b7
+		summarizeBy: none
+		sourceColumn: Drawl Schedule
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OD(+) / UD(-)'
+		dataType: string
+		lineageTag: b56244e4-d242-4099-ba7b-3bad8df20dd7
+		summarizeBy: none
+		sourceColumn: OD(+) / UD(-)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Max OD'
+		dataType: string
+		lineageTag: 20efe972-c23f-4f56-9a6b-4419768dc01b
+		summarizeBy: none
+		sourceColumn: Max OD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Energy Shortage'
+		dataType: string
+		lineageTag: 1c714bd4-8913-4e2f-b7b6-bb04240de1f9
+		summarizeBy: none
+		sourceColumn: Energy Shortage
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = LEFT('India_Elec_data_(Jan2020-Mar2025)'[Date], 4)
+		dataType: string
+		lineageTag: 4a75776b-977c-4276-b116-b7522663e34f
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Month = LEFT('India_Elec_data_(Jan2020-Mar2025)'[Date], 7)
+		dataType: string
+		lineageTag: 0c1d83ed-402a-4c02-b4a9-b9a36d5c4c38
+		summarizeBy: none
+
+	partition India_Elec_data_(Jan2020-Mar2025) = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\rishi\Downloads\archive\India_Elec_data_(Jan2020-Mar2025).csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+				in
+				    #"Promoted Headers"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

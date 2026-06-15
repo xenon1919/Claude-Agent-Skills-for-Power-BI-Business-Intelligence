@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "p1v12",
+  "position": {
+    "x": 630,
+    "y": 440,
+    "z": 11000,
+    "height": 270,
+    "width": 650,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "India_Elec_data_(Jan2020-Mar2025)"
+                    }
+                  },
+                  "Property": "COVID Year Peak Demand (2020)"
+                }
+              },
+              "queryRef": "India_Elec_data_(Jan2020-Mar2025).COVID Year Peak Demand (2020)",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "India_Elec_data_(Jan2020-Mar2025)"
+                    }
+                  },
+                  "Property": "Post-COVID Peak Demand (2022-2024)"
+                }
+              },
+              "queryRef": "India_Elec_data_(Jan2020-Mar2025).Post-COVID Peak Demand (2022-2024)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'COVID (2020) vs Post-COVID (2022–2024): Peak Demand'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

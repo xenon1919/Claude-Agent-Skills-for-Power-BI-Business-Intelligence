@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "p4v08",
+  "position": {
+    "x": 0,
+    "y": 455,
+    "z": 7000,
+    "height": 255,
+    "width": 1280,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "India_Elec_data_(Jan2020-Mar2025)"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "India_Elec_data_(Jan2020-Mar2025).Year",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "India_Elec_data_(Jan2020-Mar2025)"
+                    }
+                  },
+                  "Property": "Total Over Drawl (MU)"
+                }
+              },
+              "queryRef": "India_Elec_data_(Jan2020-Mar2025).Total Over Drawl (MU)",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "India_Elec_data_(Jan2020-Mar2025)"
+                    }
+                  },
+                  "Property": "Total Under Drawl (MU)"
+                }
+              },
+              "queryRef": "India_Elec_data_(Jan2020-Mar2025).Total Under Drawl (MU)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Over Drawl vs Under Drawl by Year (MU)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

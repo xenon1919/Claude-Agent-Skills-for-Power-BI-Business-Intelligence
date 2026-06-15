@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "p2v08b",
+  "position": {
+    "x": 640,
+    "y": 455,
+    "z": 8000,
+    "height": 255,
+    "width": 640,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "India_Elec_data_(Jan2020-Mar2025)"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "India_Elec_data_(Jan2020-Mar2025).Year",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "India_Elec_data_(Jan2020-Mar2025)"
+                    }
+                  },
+                  "Property": "Total Peak Shortage (MW)"
+                }
+              },
+              "queryRef": "India_Elec_data_(Jan2020-Mar2025).Total Peak Shortage (MW)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Peak Hour Shortage by Year (MW)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
